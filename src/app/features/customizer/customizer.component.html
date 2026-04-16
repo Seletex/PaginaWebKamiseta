@@ -1,0 +1,71 @@
+<section class="customizer-container">
+  <div class="preview-area">
+    <div class="mockup-container">
+      <img [src]="selectedGarment().image" class="garment-base" alt="Prenda Base">
+      
+      <!-- Logo dinámico -->
+      <div class="logo-overlay" 
+           *ngIf="userImage()"
+           [style.width.px]="width() * 5" 
+           [style.height.px]="height() * 5">
+        <img [src]="userImage()" alt="Tu Diseño">
+      </div>
+    </div>
+    
+    <div class="price-badge">
+      <p>Precio Estimado</p>
+      <h3>{{ totalPrice() | currency:'COP':'symbol-narrow':'1.0-0' }}</h3>
+      <small>Incluye Prenda + {{ printType() }}</small>
+    </div>
+  </div>
+
+  <div class="controls-area">
+    <h2>Diseña tu Prenda</h2>
+    <p>Personaliza tamaño y tipo de estampado</p>
+
+    <div class="control-group">
+      <label>1. Elige tu Prenda</label>
+      <div class="garment-selector">
+        <div *ngFor="let g of garments" 
+             (click)="selectGarment(g)"
+             [class.active]="selectedGarment() === g"
+             class="garment-thumb">
+          <img [src]="g.image">
+          <span>{{ g.name }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <label>2. Sube tu Logo/Diseño</label>
+      <input type="file" (change)="onImageUpload($event)" accept="image/*" class="file-input">
+    </div>
+
+    <div class="control-group" *ngIf="userImage()">
+      <label>3. Ajusta el Tamaño del Estampado (cm)</label>
+      <div class="range-inputs">
+        <div class="range-field">
+          <span>Ancho: {{ width() }}cm</span>
+          <input type="range" [(ngModel)]="width" min="5" max="30">
+        </div>
+        <div class="range-field">
+          <span>Alto: {{ height() }}cm</span>
+          <input type="range" [(ngModel)]="height" min="5" max="40">
+        </div>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-line">
+        <span>Base Prenda:</span>
+        <span>{{ selectedGarment().basePrice | currency:'COP':'symbol-narrow':'1.0-0' }}</span>
+      </div>
+      <div class="summary-line">
+        <span>Estampado ({{ width() }}x{{ height() }}cm):</span>
+        <span>{{ printCost() | currency:'COP':'symbol-narrow':'1.0-0' }}</span>
+      </div>
+      <hr>
+      <button class="cta-btn" [disabled]="!userImage()">Pedir Ahora</button>
+    </div>
+  </div>
+</section>

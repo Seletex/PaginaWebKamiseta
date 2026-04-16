@@ -1,0 +1,29 @@
+<section id="gallery" class="gallery-section">
+  <div class="header-gallery">
+    <h2 class="section-title">Nuestros Trabajos</h2>
+    <div class="filters">
+      <button 
+        *ngFor="let cat of categories" 
+        (click)="setCategory(cat)"
+        [class.active]="selectedCategory() === cat"
+      >
+        {{ cat }}
+      </button>
+    </div>
+  </div>
+
+  <div class="products-container">
+    <div *ngFor="let product of products()" class="product-card">
+      <div class="product-image">
+        <img [src]="product.imageUrl" [alt]="product.name">
+        <span class="category-tag">{{ product.subCategory }}</span>
+      </div>
+      <div class="product-info">
+        <h3>{{ product.name }}</h3>
+        <p class="fabric">{{ product.fabric || 'Tela premium' }}</p>
+        <p class="price">{{ product.price | currency:'COP':'symbol-narrow':'1.0-0' }}</p>
+        <button class="btn-buy">Consultar</button>
+      </div>
+    </div>
+  </div>
+</section>

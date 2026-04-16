@@ -1,0 +1,85 @@
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <h2>Admin Panel</h2>
+    <p>Gestión de SubliStore</p>
+    <button class="btn-logout" (click)="resetForm()">Cerrar Sesión</button>
+  </aside>
+
+  <main class="admin-content">
+    <section class="form-section">
+      <h3>{{ isEditing() ? 'Editar Producto' : 'Añadir Nuevo Producto' }}</h3>
+      <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Nombre del Producto</label>
+            <input type="text" formControlName="name" placeholder="Ej: Camiseta Oversize">
+          </div>
+          <div class="form-group">
+            <label>Precio (COP)</label>
+            <input type="number" formControlName="price">
+          </div>
+          <div class="form-group">
+            <label>Categoría</label>
+            <select formControlName="category">
+              <option value="Ropa">Ropa</option>
+              <option value="Gorras">Gorras</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Tipo / Subcategoría</label>
+            <input type="text" formControlName="subCategory" placeholder="Ej: Trucker, Sudadera">
+          </div>
+          <div class="form-group">
+            <label>Tipo de Tela</label>
+            <input type="text" formControlName="fabric" placeholder="Ej: 100% Algodón">
+          </div>
+          <div class="form-group">
+            <label>Subir Imagen del Producto</label>
+            <input type="file" (change)="onFileSelected($event)" accept="image/*">
+          </div>
+        </div>
+        
+        <div class="form-actions">
+          <button type="submit" class="btn-save" [disabled]="productForm.invalid">
+            {{ isEditing() ? 'Guardar Cambios' : 'Crear Producto' }}
+          </button>
+          <button type="button" class="btn-cancel" *ngIf="isEditing()" (click)="resetForm()">Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="list-section">
+      <h3>Inventario Actual</h3>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Producto</th>
+              <th>Categoría</th>
+              <th>Precio</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let product of products()">
+              <td>#{{ product.id }}</td>
+              <td>
+                <div class="prod-cell">
+                  <span>{{ product.name }}</span>
+                  <small>{{ product.subCategory }}</small>
+                </div>
+              </td>
+              <td>{{ product.category }}</td>
+              <td>{{ product.price | currency:'COP':'symbol-narrow':'1.0-0' }}</td>
+              <td class="actions">
+                <button class="btn-edit" (click)="editProduct(product)">✏️</button>
+                <button class="btn-delete" (click)="deleteProduct(product.id)">🗑️</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>

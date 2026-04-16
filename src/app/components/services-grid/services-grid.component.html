@@ -1,0 +1,11 @@
+<section id="services" class="services-section">
+  <h2 class="section-title">Nuestras Técnicas</h2>
+  <div class="services-grid">
+    <div *ngFor="let service of services()" class="service-card">
+      <div class="service-icon">{{ service.icon }}</div>
+      <h3>{{ service.title }}</h3>
+      <p>{{ service.description }}</p>
+      <a href="#" class="learn-more">Ver detalles →</a>
+    </div>
+  </div>
+</section>

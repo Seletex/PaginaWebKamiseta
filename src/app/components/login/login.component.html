@@ -1,0 +1,22 @@
+<div class="login-container">
+  <div class="login-card">
+    <h2>Acceso Administrador</h2>
+    <p>Gestiona tu catálogo y contenidos</p>
+    
+    <form (ngSubmit)="login()">
+      <div class="input-group">
+        <label>Usuario</label>
+        <input type="text" name="username" [(ngModel)]="credentials.username" required placeholder="admin">
+      </div>
+      
+      <div class="input-group">
+        <label>Contraseña</label>
+        <input type="password" name="password" [(ngModel)]="credentials.password" required placeholder="1234">
+      </div>
+      
+      <p class="error" *ngIf="errorMessage()">{{ errorMessage() }}</p>
+      
+      <button type="submit" class="cta-btn">Entrar</button>
+    </form>
+  </div>
+</div>
